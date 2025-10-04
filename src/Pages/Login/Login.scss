@@ -1,0 +1,59 @@
+@import "../../styles/colors.scss";
+
+.login_page_root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(135deg, $red 0%, $blue 50%, $green 100%);
+
+  .login_card {
+    background: $white;
+    padding: 2.5rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+    animation: fadeInUp 0.6s ease;
+
+    .login_logo {
+      width: 48px;
+      margin-bottom: 1rem;
+    }
+
+    .login_btn {
+      background: $white;
+      color: $dark-gray;
+      &:hover {
+        background: $light-gray;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+      &:active {
+        transform: translateY(0);
+        box-shadow: none;
+      }
+    }
+  }
+
+  .new_code {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 1rem 0px;
+    .new_code_char {
+      background-color: $light-blue;
+      height: 49px;
+      width: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+    .copy{
+      margin-left: 1rem;
+      cursor: pointer;
+    }
+  }
+}

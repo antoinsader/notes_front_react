@@ -1,0 +1,138 @@
+@import "../../styles/colors";
+@import "../../styles/mixins";
+.navbar_root {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 60px;
+  background-color: $white;
+  color: $text;
+  border-bottom: 1px solid $light-gray;
+  box-shadow: 0 2px 6px rgba($dark-gray, 0.05);
+  z-index: 1000;
+  transition: all 0.3s ease;
+
+  .navbar_logo {
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $primary;
+      letter-spacing: -0.5px;
+    }
+  }
+
+  .navbar_menu {
+    display: flex;
+    gap: 1.5rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 1rem;
+      color: $dark-gray;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: $light-gray;
+        color: $primary;
+        transform: translateY(-1px);
+      }
+
+      &.active {
+        background-color: $primary;
+        color: $white;
+        box-shadow: 0 4px 12px rgba($primary, 0.2);
+      }
+
+      .icon {
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  .navbar_actions {
+    .logout_btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: $secondary;
+      color: $white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: darken($secondary, 5%);
+        transform: translateY(-1px);
+      }
+
+      .icon {
+        font-size: 1.2rem;
+      }
+    }
+  }
+}
+
+/* Hamburger menu for mobile */
+@media (max-width: 768px) {
+  .navbar_root {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 1rem;
+    height: 94px;
+
+    .navbar_menu {
+      position: fixed;
+      top: 39px;
+      right: -100%;
+      width: 100%;
+      max-width: 250px;
+      height: 100vh;
+      background-color: $white;
+      flex-direction: column;
+      gap: 0;
+      padding: 1rem;
+      box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
+      transition: right 0.3s ease;
+
+      &.open {
+        right: 0;
+      }
+
+      li {
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    .navbar_actions {
+      display: none; // move logout inside menu
+    }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+
+      span {
+        width: 25px;
+        height: 3px;
+        background-color: $text_dark;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+    }
+  }
+}
